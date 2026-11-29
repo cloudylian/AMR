@@ -60,12 +60,18 @@
     <section class="section" id="produk">
       <div class="container">
         <h2 class="split-title">Produk Populer</h2>
-        <p class="section__desc">Beberapa pilihan favorit untuk kebutuhan sehari-harimu.</p>
+        <p class="section__desc">Beberapa pilihan favorit untuk kebutuhan sehari-harimu. Pilih produknya langsung di sini.</p>
         <div class="products" id="popularProducts"></div>
         <div class="section__action"><a href="shop.html" class="btn btn--primary btn--lg">Lihat Semua Produk</a></div>
       </div>
     </section>
   </main>
+  <div class="selectbar" id="selectBar" hidden>
+    <div class="container selectbar__inner">
+      <p>Produk dipilih: <strong id="selectedName"></strong></p>
+      <a href="confirmation.html" class="btn btn--light">Lanjutkan</a>
+    </div>
+  </div>
   <div id="siteFooter"></div>
   <script src="js/config.js"></script>
   <script src="js/products.js"></script>
