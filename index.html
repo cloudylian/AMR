@@ -1,50 +1,127 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMR Shop - Belanja Lebih Mudah, Bersama Robot Pintar</title>
-<meta name="description" content="AMR Shop: pilih produk, biarkan robot asisten belanja mengantarmu ke lokasinya di supermarket.">
-<script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim");</script>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/landing.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMR Shop - Belanja Lebih Mudah, Bersama Robot Pintar</title>
+  <meta name="description" content="AMR Shop: pilih produk, biarkan robot asisten belanja mengantarmu ke lokasinya di supermarket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-<header id="navbar"></header>
 
-<main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <h1 data-hero-title>Belanja Lebih Mudah, Bersama <span class="hl">Robot Pintar.</span></h1>
-      <p class="hero-desc hero-in">Temukan kebutuhan harianmu dan nikmati pengalaman belanja yang lebih praktis dengan bantuan robot asisten belanja.</p>
-      <div class="hero-actions hero-in">
-        <a class="btn" href="shop.html">Mulai Belanja</a>
-        <a class="btn btn-outline" href="#produk">Lihat Produk</a>
-      </div>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="logo" aria-label="AMR Shop - Beranda">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+        <span>AMR Shop</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi utama">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="tracking.html">Tracking</a>
+      </nav>
     </div>
-    <div class="hero-visual hero-in"><img data-src="robot" alt="Robot AMR asisten belanja"></div>
-  </div>
-</section>
+  </header>
 
-<section class="section" id="produk">
-  <div class="container">
-    <div class="section-head"><h2 data-split>Produk Pilihan</h2><p>Pilih produknya, robot akan mengantarmu ke lokasinya.</p></div>
-    <div class="pgrid" id="featuredGrid"></div>
-    <div class="more"><a class="btn" href="shop.html">Lihat Semua Produk</a></div>
-  </div>
-</section>
-</main>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title" id="heroTitle">Belanja Lebih Mudah, Bersama Robot Pintar.</h1>
+          <p class="hero__desc" id="heroDesc">Temukan produk favoritmu dan nikmati pengalaman belanja yang lebih praktis dengan bantuan robot asisten belanja.</p>
+          <div class="hero__buttons" id="heroButtons">
+            <a href="#cara-kerja" class="btn btn--primary" data-scroll>Mulai Belanja</a>
+            <a href="#produk" class="btn btn--outline" data-scroll>Lihat Produk</a>
+          </div>
+        </div>
+        <div class="hero__visual" id="heroVisual">
+          <!-- Ganti file ini dengan gambar robot asli: assets/images/robot-hero.svg -->
+          <img src="assets/images/robot-hero.svg" alt="Robot AMR asisten belanja membawa keranjang berisi buah, sayur, dan minuman" width="520" height="440">
+        </div>
+      </div>
+    </section>
 
-<footer id="footer"></footer>
+    <!-- HOW IT WORKS -->
+    <section class="section section--mint" id="cara-kerja">
+      <div class="container">
+        <h2 class="split-title">Bagaimana Cara Kerjanya?</h2>
+        <p class="section__desc">Belanja jadi lebih mudah hanya dengan tiga langkah sederhana.</p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </div>
+            <span class="step__num">Langkah 1</span>
+            <h3>Pilih Produkmu</h3>
+            <p>Buka halaman Shop, lalu pilih produk yang ingin kamu cari.</p>
+          </li>
+          <li class="step">
+            <div class="step__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+            </div>
+            <span class="step__num">Langkah 2</span>
+            <h3>Robot Mulai Bergerak</h3>
+            <p>Setelah permintaanmu dikonfirmasi, robot menerima tujuan dan berjalan sendiri menuju lokasi produk.</p>
+          </li>
+          <li class="step">
+            <div class="step__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </div>
+            <span class="step__num">Langkah 3</span>
+            <h3>Ikuti Robotnya</h3>
+            <p>Jalan mengikuti robot sampai tiba di lokasi produk yang kamu pilih.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-<script src="js/config.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/robot.js"></script>
-<script src="js/main.js"></script>
-<script src="js/products.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="js/landing.js"></script>
+    <!-- POPULAR PRODUCTS -->
+    <section class="section" id="produk">
+      <div class="container">
+        <h2 class="split-title">Produk Populer</h2>
+        <p class="section__desc">Beberapa pilihan favorit untuk kebutuhan sehari-harimu.</p>
+        <div class="products" id="popularProducts" aria-live="polite"></div>
+        <div class="section__action">
+          <a href="shop.html" class="btn btn--primary">Lihat Semua Produk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--light">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+          <span>AMR Shop</span>
+        </a>
+        <p>Pilih produknya, robot asisten belanja akan mengantarmu ke lokasinya di supermarket.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navigasi footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="tracking.html">Tracking</a>
+      </nav>
+    </div>
+    <div class="container footer__note">
+      Prototipe proyek PjBL kelompok P02-4, Teknik Elektro Otomasi. Tampilan status robot saat ini masih berupa simulasi.
+    </div>
+  </footer>
+
+  <!-- products.js dimuat agar kartu Popular Products memakai data yang sama dengan halaman Shop -->
+  <script src="js/products.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>
