@@ -1,31 +1,52 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><title>Track · AMR Shop</title>
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tracking.css"></head><body>
-<header id="navbar"></header>
-<main class="container" id="trackView">
-  <div class="page-head" style="padding:2.5rem 0 1rem"><h1>Robot Tracking</h1></div>
-  <div id="emptyState" class="panel" hidden><p>Belum ada perjalanan aktif. Pilih produk dulu untuk memanggil robot.</p><a class="btn" href="shop.html">Go to Shop</a></div>
-  <div id="trackContent" class="track-layout" hidden>
-    <div>
-      <div id="arrivedBox" class="note ok" hidden>Robot telah tiba di lokasi produk.</div>
-      <div id="failedBox" class="note bad" hidden>Navigasi gagal. Kembali ke Shop untuk mengirim ulang permintaan.</div>
-      <div class="map" id="map"><img id="mapImg" alt="Denah supermarket" onerror="this.remove()"><div id="goalPin"></div><div id="robotDot"></div></div>
-      <p class="legend">Titik hijau = robot, kotak oranye = tujuan. Denah ini masih placeholder.</p>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracking - AMR Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tracking">
+  <!-- Navbar disisipkan otomatis oleh js/app.js agar sama di semua halaman -->
+  <div id="siteHeader"></div>
+  <main class="page">
+    <div class="container">
+      <h1 class="page__title">Tracking</h1>
+      <p class="page__desc">Pantau perjalanan robot menuju lokasi produkmu.</p>
+      <div id="trackingEmpty" class="card empty" hidden>
+        <p>Belum ada permintaan. Pilih produk di Shop, lalu konfirmasi untuk memulai.</p>
+        <a href="shop.html" class="btn btn--primary">Ke Shop</a>
+      </div>
+      <div id="trackingBox" hidden>
+        <p class="notice" id="simNotice">Mode simulasi: pergerakan robot di bawah ini belum terhubung ke robot asli.</p>
+        <div class="tracking">
+          <div class="card">
+            <dl class="info">
+              <div><dt>Produk dipilih</dt><dd id="trkProduct"></dd></div>
+              <div><dt>Tujuan</dt><dd id="trkDest"></dd></div>
+              <div><dt>Status robot</dt><dd><span class="badge badge--green" id="trkStatus"></span></dd></div>
+              <div><dt>Posisi robot</dt><dd id="trkPos"></dd></div>
+            </dl>
+            <div class="progress" role="progressbar" aria-label="Progres perjalanan" aria-valuemin="0" aria-valuemax="100" id="trkProgress"><div class="progress__bar" id="trkBar"></div></div>
+            <p class="progress__label" id="trkPercent">0%</p>
+            <p id="trkMessage" class="message"></p>
+            <div class="actions">
+              <button class="btn btn--outline" id="obstacleBtn" type="button">Simulasikan hambatan</button>
+              <button class="btn btn--outline" id="restartBtn" type="button">Ulangi simulasi</button>
+              <button class="btn btn--primary" id="newBtn" type="button">Belanja lagi</button>
+            </div>
+          </div>
+          <div class="card card--map"><div id="mapBox"></div></div>
+        </div>
+      </div>
     </div>
-    <aside>
-      <div class="panel"><h3>Status</h3>
-        <div class="row"><span>Koneksi</span><span id="tConn" class="pill"></span></div>
-        <div class="row"><span>Navigasi</span><span id="tNav" class="pill"></span></div>
-        <p id="tDesc" class="muted"></p></div>
-      <div class="panel"><h3>Tujuan</h3>
-        <div class="prod"><img id="tImg" alt="" onerror="this.onerror=null;this.src=CONFIG.placeholder"><div><strong id="tProduct"></strong><div class="muted" id="tLoc"></div></div></div></div>
-      <div class="panel"><h3>Progress</h3>
-        <div class="bar"><div id="tBar"></div></div><div class="row"><span class="muted">Perjalanan</span><strong id="tPct">0%</strong></div></div>
-      <a class="btn btn-outline" href="index.html">Back to Home</a>
-    </aside>
-  </div>
-</main>
-<footer id="footer"></footer>
-<script src="js/config.js"></script><script src="js/navigation.js"></script><script src="js/robot.js"></script><script src="js/main.js"></script><script src="js/tracking.js"></script>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tracking.js"></script>
 </body></html>
