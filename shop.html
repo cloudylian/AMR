@@ -1,20 +1,37 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><title>Shop · AMR Shop</title>
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/shop.css"></head><body>
-<header id="navbar"></header>
-<main class="container">
-  <div class="page-head"><h1>Shop</h1><p>Pilih satu produk. Robot akan mengantarmu ke lokasinya.</p></div>
-  <div class="toolbar">
-    <input id="searchInput" type="search" placeholder="Cari produk atau lokasi..." aria-label="Cari produk">
-    <div id="categoryFilters"></div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop - AMR Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+  <!-- Navbar disisipkan otomatis oleh js/app.js agar sama di semua halaman -->
+  <div id="siteHeader"></div>
+  <main class="page">
+    <div class="container">
+      <h1 class="page__title">Shop</h1>
+      <p class="page__desc">Pilih satu produk. Robot akan mengantarmu ke lokasinya.</p>
+      <div class="toolbar">
+        <label class="search"><span class="sr-only">Cari produk atau lokasi</span><input type="search" id="searchInput" placeholder="Cari produk atau lokasi..."></label>
+        <div class="chips" id="categoryChips" role="group" aria-label="Kategori produk"></div>
+      </div>
+      <div class="products" id="productGrid" aria-live="polite"></div>
+    </div>
+  </main>
+  <div class="selectbar" id="selectBar" hidden>
+    <div class="container selectbar__inner">
+      <p>Produk dipilih: <strong id="selectedName"></strong></p>
+      <a href="confirmation.html" class="btn btn--light" id="continueBtn">Lanjutkan</a>
+    </div>
   </div>
-  <div id="productGrid" class="grid"></div>
-  <div id="selectionBar" hidden>
-    <span>Dipilih: <strong id="selectionName"></strong></span>
-    <a class="btn" href="confirmation.html">Continue</a>
-  </div>
-</main>
-<footer id="footer"></footer>
-<script src="js/config.js"></script><script src="js/navigation.js"></script><script src="js/robot.js"></script><script src="js/main.js"></script><script src="js/products.js"></script>
+  <div id="siteFooter"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shop.js"></script>
 </body></html>
