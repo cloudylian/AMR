@@ -4,10 +4,33 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lenis = null;
 
-  // Produk populer dari js/products.js (data yang sama dengan Shop)
+  // Produk populer dari js/products.js (data yang sama dengan Shop), bisa langsung dipilih
   var box = document.getElementById("popularProducts");
-  var list = PRODUCTS.filter(function (p) { return p.popular; });
-  (list.length ? list : PRODUCTS).slice(0, 4).forEach(function (p) { box.appendChild(AMR.createProductCard(p)); });
+  var bar = document.getElementById("selectBar");
+  var selectedId = AMR.store.get("selected");
+  if (!AMR.findProduct(selectedId)) selectedId = null;
+  var popular = PRODUCTS.filter(function (p) { return p.popular; });
+  popular = (popular.length ? popular : PRODUCTS).slice(0, 4);
+
+  function renderBar() {
+    var p = AMR.findProduct(selectedId);
+    bar.hidden = !p;
+    if (p) document.getElementById("selectedName").textContent = p.name;
+  }
+  function renderPopular() {
+    box.innerHTML = "";
+    popular.forEach(function (p) {
+      box.appendChild(AMR.createProductCard(p, {
+        selected: p.id === selectedId,
+        onSelect: function (x) {
+          selectedId = (selectedId === x.id) ? null : x.id;   // klik lagi = batal pilih
+          if (selectedId) AMR.store.set("selected", selectedId); else AMR.store.remove("selected");
+          renderPopular(); renderBar();
+        }
+      }));
+    });
+  }
+  renderPopular(); renderBar();
 
   function go(target) {
     if (lenis) lenis.scrollTo(target, { offset: -68, duration: 1.2 });
