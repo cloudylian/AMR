@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><title>Shop · AMR Shop</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/shop.css"></head><body>
+<header id="navbar"></header>
+<main class="container">
+  <div class="page-head"><h1>Shop</h1><p>Pilih satu produk. Robot akan mengantarmu ke lokasinya.</p></div>
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Cari produk atau lokasi..." aria-label="Cari produk">
+    <div id="categoryFilters"></div>
+  </div>
+  <div id="productGrid" class="grid"></div>
+  <div id="selectionBar" hidden>
+    <span>Dipilih: <strong id="selectionName"></strong></span>
+    <a class="btn" href="confirmation.html">Continue</a>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="js/config.js"></script><script src="js/navigation.js"></script><script src="js/robot.js"></script><script src="js/main.js"></script><script src="js/products.js"></script>
+</body></html>
