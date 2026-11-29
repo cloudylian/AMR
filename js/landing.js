@@ -77,6 +77,31 @@
     });
   });
 
-  gsap.from(".step", { opacity: 0, y: 24, duration: 0.6, stagger: 0.15, scrollTrigger: { trigger: ".steps", start: "top 85%", once: true } });
-  gsap.from(".product", { opacity: 0, y: 24, duration: 0.5, stagger: 0.1, scrollTrigger: { trigger: "#popularProducts", start: "top 85%", once: true } });
+  // Efek scroll untuk SEMUA bagian. Bisa berulang saat scroll naik-turun.
+  function reveal(targets, vars, trigger, start) {
+    gsap.from(targets, Object.assign({
+      opacity: 0, y: 24, duration: 0.6, ease: "power2.out",
+      scrollTrigger: { trigger: trigger, start: start || "top 88%", toggleActions: "play reverse play reverse" }
+    }, vars || {}));
+  }
+
+  // Deskripsi di bawah judul section
+  document.querySelectorAll(".section__desc").forEach(function (d) { reveal(d, { duration: 0.6, delay: 0.15 }, d); });
+
+  // Kartu langkah dan kartu produk muncul berurutan
+  reveal(".step", { stagger: 0.15 }, ".steps");
+  reveal(".product", { stagger: 0.1 }, "#popularProducts");
+
+  // Tombol Lihat Semua Produk
+  reveal(".section__action .btn", { y: 16 }, ".section__action");
+
+  // Footer
+  reveal(".footer__brand, .footer__nav", { stagger: 0.12 }, ".footer", "top 92%");
+  reveal(".footer__note", { y: 12 }, ".footer__note", "top 98%");
+
+  // Robot di hero bergerak naik-turun pelan agar terasa hidup
+  gsap.to("#heroVisual img", { y: -10, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.2 });
+
+  // Hitung ulang posisi trigger setelah font dan gambar selesai dimuat
+  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
