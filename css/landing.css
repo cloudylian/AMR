@@ -1,0 +1,77 @@
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* keadaan awal animasi (hanya aktif jika JS + GSAP berhasil dimuat) */
+.w{display:inline-block}
+.anim [data-hero-title],.anim [data-split]{visibility:hidden}
+.anim .rv,.anim .hero-in{opacity:0}
+
+.section{padding:4.5rem 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 2.5rem}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+.section-head p{color:var(--muted);margin:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--off);padding:4rem 0 5rem}
+.hero::before{content:"";position:absolute;right:-12%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--mint);z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
+.hl{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-desc{font-size:1.1rem;color:var(--muted);max-width:46ch;margin:0 0 1.8rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-actions .btn{padding:.85rem 1.7rem;font-size:1rem}
+.hero-visual{position:relative;background:var(--white);border-radius:32px;padding:1.4rem;box-shadow:0 18px 40px rgba(20,91,60,.14)}
+.hero-visual::after{content:"";position:absolute;right:-14px;bottom:-14px;width:90px;height:90px;border-radius:24px;background:var(--yellow);z-index:-1}
+.hero-visual img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:22px;background:var(--mint)}
+
+/* keunggulan */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.feat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem}
+.feat-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--mint);margin-bottom:1.1rem}
+.feat-icon svg{width:28px;height:28px;stroke:var(--forest);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:1.15rem}
+.feat p{margin:0;color:var(--muted)}
+
+/* cara kerja */
+.how{background:var(--white);border-block:1px solid var(--line)}
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.steps4 li{position:relative}
+.steps4 li:not(:last-child)::after{content:"";position:absolute;top:19px;left:56px;right:-12px;height:2px;background:var(--line)}
+.step-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--forest);color:#fff;font:700 1rem var(--head);margin-bottom:1rem}
+.steps4 h3{font-size:1.05rem}
+.steps4 p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* produk pilihan */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s}
+.pcard:hover{box-shadow:0 10px 26px rgba(20,91,60,.12)}
+.pcard img{display:block;width:100%;height:170px;object-fit:cover;background:var(--mint)}
+.pcard-body{padding:1rem 1.1rem 1.2rem}
+.pcard h3{font-size:1.05rem;margin:.55rem 0 .15rem}
+.pcard .btn{width:100%}
+.tag{font-size:.78rem;background:var(--mint);color:var(--forest);padding:.15rem .6rem;border-radius:999px;font-weight:600}
+.more{text-align:center;margin-top:2rem}
+
+/* CTA */
+.cta{padding:1rem 0 4.5rem}
+.cta-box{background:var(--forest);border-radius:28px;padding:3.2rem 2rem;text-align:center}
+.cta-box h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.cta-box p{color:#cfe6d8;max-width:46ch;margin:0 auto 1.6rem}
+
+@media(max-width:860px){
+  .hero{padding:2.5rem 0 3.5rem}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:440px}
+  .feat-grid{grid-template-columns:1fr}
+  .steps4{grid-template-columns:1fr;gap:1.6rem}
+  .steps4 li{padding-left:58px}
+  .step-n{position:absolute;left:0;top:0;margin:0}
+  .steps4 li:not(:last-child)::after{top:44px;left:19px;right:auto;width:2px;height:calc(100% + 1.6rem - 44px + 0px)}
+  .section{padding:3.2rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
