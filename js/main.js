@@ -9,15 +9,28 @@ function toast(text, type = "info") {
 
 function renderLayout() {
   const page = location.pathname.split("/").pop() || "index.html";
-  const links = [["index.html", "Home"], ["shop.html", "Shop"], ["tracking.html", "Track"]];
+  const links = [["index.html", "Home"], ["shop.html", "Shop"], ["tracking.html", "Tracking"]];
   const nav = document.getElementById("navbar");
-  if (nav) nav.innerHTML = `
+  if (nav) {
+    nav.innerHTML = `
     <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <img src="${CONFIG.images.logo}" alt="" onerror="this.onerror=null;this.src=CONFIG.placeholder"><span>${CONFIG.storeName}</span></a>
-      <nav>${links.map(l => `<a href="${l[0]}" class="${page === l[0] ? "active" : ""}">${l[1]}</a>`).join("")}</nav>
-      <span id="robotBadge" class="badge">Robot ...</span>
+      <a class="brand" href="index.html" aria-label="${CONFIG.storeName} - beranda">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#145B3C"/><path d="M7 10h3l2.2 9.5h9.6L24 13H11.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="23.5" r="1.7" fill="#F3B84B"/><circle cx="21" cy="23.5" r="1.7" fill="#F3B84B"/></svg>
+        <span>AMR <b>Shop</b></span></a>
+      <nav id="mainNav" aria-label="Menu utama">${links.map(l => `<a href="${l[0]}" class="${page === l[0] ? "active" : ""}">${l[1]}</a>`).join("")}</nav>
+      <div class="nav-right">
+        <span id="robotBadge" class="badge">Robot ...</span>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
     </div>`;
+    const btn = nav.querySelector("#navToggle");
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+      btn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    });
+    nav.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+  }
   const foot = document.getElementById("footer");
   if (foot) foot.innerHTML = `<div class="container">© 2026 ${CONFIG.storeName} · Proyek PjBL kelompok P02-4${CONFIG.useSimulation ? " · Simulation mode" : ""}</div>`;
 }
