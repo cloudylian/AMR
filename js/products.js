@@ -1,6 +1,6 @@
-/*Data produk. Tambah/ubah produk di sini saja.
+/*Data produk.
    shelf  : kode rak (huruf = zona A-E, angka = baris 1 atau 2)
-   image  : isi dengan path gambar, contoh "assets/products/apel.jpg". Kosong = ikon kategori.
+   image  : isi dengan path gambar, contoh "assets/products/apel.png". Kosong = ikon kategori.
    popular: true = tampil di Produk Populer pada Home */
 var CATEGORIES = [
   { id: "fruit-vegetable", label: "Buah & Sayur" },
