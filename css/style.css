@@ -324,3 +324,80 @@ h1, h2, h3 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; line-height:
     height: 30px;
   }
 }
+
+/* ===== SIMPLE SUPERMARKET RACK ===== */
+
+.store-layout {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px 12px;
+  overflow: hidden;
+}
+
+.rack-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 680px;
+  height: 460px;
+  margin: auto;
+}
+
+.rack-unit {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  --rack-width: clamp(34px, 8vw, 64px);
+}
+
+.rack-bar {
+  width: var(--rack-width);
+  height: 100%;
+  background: #08783f;
+  border-radius: 16px;
+}
+
+.rack-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(12px, 2.8vw, 20px);
+  font-weight: 800;
+  color: #111;
+  white-space: nowrap;
+}
+
+.label-left {
+  left: calc(50% - var(--rack-width) / 2 - 7px);
+  transform: translate(-100%, -50%);
+}
+
+.label-right {
+  left: calc(50% + var(--rack-width) / 2 + 7px);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .store-layout {
+    padding: 24px 8px;
+  }
+
+  .rack-row {
+    height: 340px;
+    gap: 4px;
+  }
+
+  .rack-unit {
+    --rack-width: 34px;
+  }
+
+  .rack-bar {
+    border-radius: 11px;
+  }
+
+  .rack-label {
+    font-size: 13px;
+  }
+}
