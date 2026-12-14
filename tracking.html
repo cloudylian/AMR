@@ -7,46 +7,88 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body data-page="tracking">
-  <!-- Navbar disisipkan otomatis oleh js/app.js agar sama di semua halaman -->
   <div id="siteHeader"></div>
+
   <main class="page">
     <div class="container">
       <h1 class="page__title">Tracking</h1>
-      <p class="page__desc">Pantau perjalanan robot menuju lokasi produkmu.</p>
+      <p class="page__desc">Pantau status robot menuju lokasi produkmu.</p>
+
       <div id="trackingEmpty" class="card empty" hidden>
         <p>Belum ada permintaan. Pilih produk di Shop, lalu konfirmasi untuk memulai.</p>
         <a href="shop.html" class="btn btn--primary">Ke Shop</a>
       </div>
+
       <div id="trackingBox" hidden>
-        <p class="notice" id="simNotice">Mode simulasi: pergerakan robot di bawah ini belum terhubung ke robot asli.</p>
         <div class="tracking">
           <div class="card">
             <dl class="info">
               <div><dt>Produk dipilih</dt><dd id="trkProduct"></dd></div>
               <div><dt>Tujuan</dt><dd id="trkDest"></dd></div>
-              <div><dt>Status robot</dt><dd><span class="badge badge--green" id="trkStatus"></span></dd></div>
-              <div><dt>Posisi robot</dt><dd id="trkPos"></dd></div>
+              <div><dt>Status robot</dt><dd><span class="badge badge--green" id="trkStatus">Menunggu koneksi</span></dd></div>
+              <div><dt>Posisi robot</dt><dd id="trkPos">Belum tersedia</dd></div>
+              <div><dt>Koneksi ROS</dt><dd id="rosStatus">Belum terhubung</dd></div>
             </dl>
-            <div class="progress" role="progressbar" aria-label="Progres perjalanan" aria-valuemin="0" aria-valuemax="100" id="trkProgress"><div class="progress__bar" id="trkBar"></div></div>
-            <p class="progress__label" id="trkPercent">0%</p>
-            <p id="trkMessage" class="message"></p>
+
+            <p id="trkMessage" class="message">Halaman ini tidak memakai mode simulasi.</p>
+
             <div class="actions">
-              <button class="btn btn--outline" id="obstacleBtn" type="button">Simulasikan hambatan</button>
-              <button class="btn btn--outline" id="restartBtn" type="button">Ulangi simulasi</button>
+              <button class="btn btn--outline" id="connectRosBtn" type="button">Hubungkan ROS</button>
               <button class="btn btn--primary" id="newBtn" type="button">Belanja lagi</button>
             </div>
           </div>
-          <div class="card card--map"><div id="mapBox"></div></div>
+
+          <div class="card card--map">
+            <div class="store-layout">
+              <div class="store-shelf shelf-left">
+                <div class="shelf-core"></div>
+                <div class="rack-side rack-side--left">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="rack-side rack-side--right">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="store-shelf shelf-center">
+                <div class="shelf-core"></div>
+                <div class="rack-side rack-side--left">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="rack-side rack-side--right">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="store-shelf shelf-right">
+                <div class="shelf-core"></div>
+                <div class="rack-side rack-side--left">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="rack-side rack-side--right">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="robot-dot" id="robotDot">R</div>
+              <div class="entrance-label">ENTRANCE</div>
+              <div class="cashier-block">CASHIER</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </main>
+
   <div id="siteFooter"></div>
-  <script src="js/config.js?v=3"></script>
-  <script src="js/products.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
-  <script src="js/tracking.js?v=3"></script>
-</body></html>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/products.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roslib/build/roslib.min.js"></script>
+  <script src="js/tracking.js?v=4"></script>
+</body>
+</html>
